@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva 💜</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #4b3cff, #0b0020);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(10, 5, 30, 0.85);
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 420px;
+      border: 2px solid #7f5cff;
+      box-shadow:
+        0 0 10px #7f5cff,
+        0 0 20px #6a5cff,
+        0 0 40px #4f8cff;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #e0d8ff;
+      text-shadow: 0 0 8px #7f5cff;
+    }
+
+    p {
+      color: #cfc7ff;
+    }
+
+    .countdown {
+      font-size: 1.6em;
+      margin-top: 25px;
+      text-shadow: 0 0 10px #6a8cff;
+    }
+
+    .heart {
+      font-size: 2.2em;
+      margin-top: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Contando Até o Melhor Dia Do Mundo!!!! 🎂</h1>
+    <p>Cada dia que se passa fico mais Ansioso 💜</p>
+    <div class="countdown" id="countdown"></div>
+    <div class="heart">💜</div>
+  </div>
+
+  <script>
+    const meses = [
+      "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+      "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+    ];
+
+    // 03 de janeiro de 2026
+    const aniversario = new Date(2026, 0, 03);
+
+    const dia = aniversario.getDate();
+    const mes = meses[aniversario.getMonth()];
+    const ano = aniversario.getFullYear();
+    const dataFormatada = `${dia} de ${mes} de ${ano}`;
+
+    function atualizarContagem() {
+      const agora = new Date();
+      const diff = aniversario - agora;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          `✨ Hoje é ${dataFormatada}! Feliz aniversário! ✨`;
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${dias} dias • ${horas}h ${minutos}m ${segundos}s
+        <br><br>📅 ${dataFormatada}`;
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+  </script>
+</body>
+</html>
